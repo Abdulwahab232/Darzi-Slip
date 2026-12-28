@@ -107,7 +107,7 @@
       padding: 12px;
       background: #fcfcfd;
       font-size: 13px;
-      white-space: pre-wrap;
+      white-space: pre-line;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .orders-list { display: grid; gap: 10px; margin-top: 10px; }
@@ -218,7 +218,7 @@
           </div>
           <div>
             <label>Suit Details</label>
-            <input id="suitDetails" placeholder="2 shalwar qameez" oninput="renderPreview()" />
+            <input id="suitDetails" placeholder="2" oninput="renderPreview()" />
           </div>
         </div>
 
@@ -405,15 +405,15 @@
         `*DARZI TOKEN SLIP*`,
         `*Token:* ${o.token}`,
         `*Date:* ${dateStr}`,
-        `*Customer:* ${o.custName || 'Customer'}`,
+        `*Customer:* ${o.custName || 'Ahmad'}`,
         `*Status:* ${o.status || 'Pending'}`,
         `--------------------`,
-        `*Suit Details:* ${o.suitDetails || '-'}`,
+        `*Suit Details:* ${o.suitDetails || '2'}`,
         `--------------------`,
         `*Total Bill:* Rs. ${total}`,
         `*Advance:* Rs. ${advance}`,
         `*Baqaya (Balance):* Rs. ${bal}`,
-        `*Delivery Date:* ${o.deliveryDate || '-'}`,
+        `*Delivery Date:* ${o.deliveryDate || '2026-12-31'}`,
         `--------------------`,
         `_Kapra delivery ke waqt token slip sath laein. 30 din ke baad shop zimmedar nahi hogi._`,
         `Shukriya!`
@@ -430,11 +430,11 @@
       const bal = Math.max(0, total - advance);
 
       return [
-        `Assalam-o-Alaikum ${o.custName || 'Customer'}, aap ka suit ready ho gaya hai! Aap shop se pick kar sakte hain.`,
+        `Assalam-o-Alaikum ${o.custName || 'Ahmad'}, aap ka suit ready ho gaya hai! Aap shop se pick kar sakte hain.`,
         ``,
         `*Shop:* ${shopName}`,
         `*Token Number:* ${o.token}`,
-        `*Suit Details:* ${o.suitDetails || '-'}`,
+        `*Suit Details:* ${o.suitDetails || '2 shalwar qameez'}`,
         `*Remaining Balance (Baqaya):* Rs. ${bal}`,
         `*Address/Phone:* ${shopAddress} | Call/WA: ${shopPhone}`,
         ``,

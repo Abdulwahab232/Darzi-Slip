@@ -107,10 +107,9 @@
       padding: 12px;
       background: #fcfcfd;
       font-size: 13px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    .slip-hdr { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 8px; }
-    .naap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; font-size: 12px; }
-    .naap-cell { background: #f1f5f9; padding: 5px 7px; border-radius: 6px; }
     .orders-list { display: grid; gap: 10px; margin-top: 10px; }
     .order-card {
       border: 1px solid var(--line);
@@ -177,17 +176,17 @@
       <div class="row2" style="margin-top:10px;">
         <div>
           <label>Shop Name</label>
-          <input id="shopName" placeholder="Al-Madina Tailors" oninput="saveShopSettings()" />
+          <input id="shopName" value="Al-Madina Tailors & Fabrics" placeholder="Al-Madina Tailors & Fabrics" oninput="saveShopSettings()" />
         </div>
         <div>
           <label>Shop Phone</label>
-          <input id="shopPhone" placeholder="03001234567" oninput="saveShopSettings()" />
+          <input id="shopPhone" value="0300-1234567" placeholder="0300-1234567" oninput="saveShopSettings()" />
         </div>
       </div>
       <div class="row2" style="margin-top:8px;">
         <div>
           <label>Shop Address</label>
-          <input id="shopAddress" placeholder="Main Bazar, Sadiqabad" oninput="saveShopSettings()" />
+          <input id="shopAddress" value="Main Bazar, Sadiqabad" placeholder="Main Bazar, Sadiqabad" oninput="saveShopSettings()" />
         </div>
         <div>
           <label>Shop ID (Recovery Key)</label>
@@ -211,19 +210,15 @@
         <div class="row3">
           <div>
             <label>Gahak Ka Naam</label>
-            <input id="custName" placeholder="Ali Raza" oninput="renderPreview()" />
+            <input id="custName" placeholder="Ahmad" oninput="renderPreview()" />
           </div>
           <div>
             <label>Mobile Number</label>
-            <input id="custPhone" placeholder="03007654321" oninput="renderPreview()" />
+            <input id="custPhone" placeholder="03001234567" oninput="renderPreview()" />
           </div>
           <div>
-            <label>Suit Type</label>
-            <select id="suitType" onchange="renderPreview()">
-              <option value="Shalwar Kameez">Shalwar Kameez</option>
-              <option value="Kurta Pajama">Kurta Pajama</option>
-              <option value="Waistcoat / Suit">Waistcoat / Suit</option>
-            </select>
+            <label>Suit Details</label>
+            <input id="suitDetails" placeholder="2 shalwar qameez" oninput="renderPreview()" />
           </div>
         </div>
 
@@ -237,8 +232,8 @@
         </div>
 
         <div class="row3" style="margin-top:8px;">
-          <div><label>Total (PKR)</label><input id="totalAmt" type="number" value="2500" oninput="renderPreview()" /></div>
-          <div><label>Advance (PKR)</label><input id="advanceAmt" type="number" value="1000" oninput="renderPreview()" /></div>
+          <div><label>Total Bill (PKR)</label><input id="totalAmt" type="number" value="1000" oninput="renderPreview()" /></div>
+          <div><label>Advance (PKR)</label><input id="advanceAmt" type="number" value="0" oninput="renderPreview()" /></div>
           <div><label>Delivery Date</label><input id="deliveryDate" type="date" oninput="renderPreview()" /></div>
         </div>
 
@@ -366,6 +361,14 @@
       return p;
     }
 
+    function formatTodayDDMMYYYY() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
     function copyText(text, label = 'Message copied!') {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
@@ -387,28 +390,55 @@
 
     function buildSlipText(o) {
       const shop = getShop();
-      const bal = Math.max(0, Number(o.total || 0) - Number(o.advance || 0));
+      const shopName = shop.name || 'Al-Madina Tailors & Fabrics';
+      const shopAddress = shop.address || 'Main Bazar, Sadiqabad';
+      const shopPhone = shop.phone || '0300-1234567';
+      const total = Number(o.total || 0);
+      const advance = Number(o.advance || 0);
+      const bal = Math.max(0, total - advance);
+      const dateStr = o.createdDate || formatTodayDDMMYYYY();
+
       return [
-        `*${shop.name || 'Darzi Shop'}* — Token #${o.token}`,
-        `Gahak: ${o.custName || '-'} (${o.custPhone || '-'})`,
-        `Suit: ${o.suitType} | Status: ${o.status || 'Pending'}`,
-        `Naap: L:${o.lambai || '-'} T:${o.teera || '-'} A:${o.asteen || '-'} C:${o.chhati || '-'} G:${o.ghera || '-'} S:${o.shalwar || '-'}`,
-        `Total: Rs.${o.total || 0} | Advance: Rs.${o.advance || 0} | Baqaya: Rs.${bal}`,
-        `Delivery: ${o.deliveryDate || '-'}`,
-        o.note ? `Note: ${o.note}` : '',
-        shop.address ? `Address: ${shop.address}` : '',
-        shop.phone ? `Phone: ${shop.phone}` : ''
-      ].filter(Boolean).join('\n');
+        `*${shopName}*`,
+        `${shopAddress} | Call/WA: ${shopPhone}`,
+        `--------------------`,
+        `*DARZI TOKEN SLIP*`,
+        `*Token:* ${o.token}`,
+        `*Date:* ${dateStr}`,
+        `*Customer:* ${o.custName || 'Customer'}`,
+        `*Status:* ${o.status || 'Pending'}`,
+        `--------------------`,
+        `*Suit Details:* ${o.suitDetails || '-'}`,
+        `--------------------`,
+        `*Total Bill:* Rs. ${total}`,
+        `*Advance:* Rs. ${advance}`,
+        `*Baqaya (Balance):* Rs. ${bal}`,
+        `*Delivery Date:* ${o.deliveryDate || '-'}`,
+        `--------------------`,
+        `_Kapra delivery ke waqt token slip sath laein. 30 din ke baad shop zimmedar nahi hogi._`,
+        `Shukriya!`
+      ].join('\n');
     }
 
     function buildReadyText(o) {
       const shop = getShop();
-      const bal = Math.max(0, Number(o.total || 0) - Number(o.advance || 0));
+      const shopName = shop.name || 'Al-Madina Tailors & Fabrics';
+      const shopAddress = shop.address || 'Main Bazar, Sadiqabad';
+      const shopPhone = shop.phone || '0300-1234567';
+      const total = Number(o.total || 0);
+      const advance = Number(o.advance || 0);
+      const bal = Math.max(0, total - advance);
+
       return [
-        `Assalam-o-Alaikum ${o.custName || 'Customer'},`,
-        `Aapka suit (${o.suitType}, Token #${o.token}) ready ho gaya hai.`,
-        `Baqaya Raqam: Rs.${bal}`,
-        `${shop.name || 'Darzi Shop'}${shop.address ? ' — ' + shop.address : ''}${shop.phone ? ' (' + shop.phone + ')' : ''}`
+        `Assalam-o-Alaikum ${o.custName || 'Customer'}, aap ka suit ready ho gaya hai! Aap shop se pick kar sakte hain.`,
+        ``,
+        `*Shop:* ${shopName}`,
+        `*Token Number:* ${o.token}`,
+        `*Suit Details:* ${o.suitDetails || '-'}`,
+        `*Remaining Balance (Baqaya):* Rs. ${bal}`,
+        `*Address/Phone:* ${shopAddress} | Call/WA: ${shopPhone}`,
+        ``,
+        `Shukriya!`
       ].join('\n');
     }
 
@@ -425,13 +455,13 @@
       }
     }
 
-    function currentFormOrder(token = 'NEW') {
+    function currentFormOrder(token = 'T-101') {
       return {
         id: 'ord_' + Date.now(),
         token,
         custName: document.getElementById('custName').value.trim(),
         custPhone: document.getElementById('custPhone').value.trim(),
-        suitType: document.getElementById('suitType').value,
+        suitDetails: document.getElementById('suitDetails').value.trim(),
         lambai: document.getElementById('mLambai').value.trim(),
         teera: document.getElementById('mTeera').value.trim(),
         asteen: document.getElementById('mAsteen').value.trim(),
@@ -443,44 +473,27 @@
         deliveryDate: document.getElementById('deliveryDate').value,
         note: document.getElementById('note').value.trim(),
         status: 'Pending',
+        createdDate: formatTodayDDMMYYYY(),
         createdAt: new Date().toISOString()
       };
     }
 
     function renderPreview(orderObj = null) {
-      const o = orderObj || currentFormOrder(window._lastSavedToken || 'PREVIEW');
-      const shop = getShop();
-      const bal = Math.max(0, Number(o.total || 0) - Number(o.advance || 0));
-      document.getElementById('slipPreview').innerHTML = `
-        <div class="slip-hdr">
-          <div><strong>${escapeHtml(shop.name || 'Darzi Shop')}</strong><div class="meta">${escapeHtml(shop.address || '')} ${escapeHtml(shop.phone || '')}</div></div>
-          <div style="text-align:right;"><strong>Token #${escapeHtml(String(o.token))}</strong><div class="meta">${escapeHtml(o.status || 'Pending')}</div></div>
-        </div>
-        <div><strong>Gahak:</strong> ${escapeHtml(o.custName || '-')} • <strong>Phone:</strong> ${escapeHtml(o.custPhone || '-')} • <strong>Suit:</strong> ${escapeHtml(o.suitType)}</div>
-        <div class="naap-grid">
-          <div class="naap-cell">Lambai: <b>${escapeHtml(o.lambai || '-')}</b></div>
-          <div class="naap-cell">Teera: <b>${escapeHtml(o.teera || '-')}</b></div>
-          <div class="naap-cell">Asteen: <b>${escapeHtml(o.asteen || '-')}</b></div>
-          <div class="naap-cell">Chhati: <b>${escapeHtml(o.chhati || '-')}</b></div>
-          <div class="naap-cell">Ghera: <b>${escapeHtml(o.ghera || '-')}</b></div>
-          <div class="naap-cell">Shalwar: <b>${escapeHtml(o.shalwar || '-')}</b></div>
-        </div>
-        <div><strong>Total:</strong> Rs.${o.total} • <strong>Advance:</strong> Rs.${o.advance} • <strong>Baqaya:</strong> Rs.${bal} • <strong>Delivery:</strong> ${escapeHtml(o.deliveryDate || '-')}</div>
-        ${o.note ? `<div class="meta">Note: ${escapeHtml(o.note)}</div>` : ''}
-      `;
+      const o = orderObj || currentFormOrder(window._lastSavedToken || 'T-101');
+      document.getElementById('slipPreview').textContent = buildSlipText(o);
     }
 
     function saveOrder() {
-      const counter = Number(localStorage.getItem(KEYS.counter) || 0) + 1;
+      const counter = Number(localStorage.getItem(KEYS.counter) || 100) + 1;
       localStorage.setItem(KEYS.counter, String(counter));
-      const order = currentFormOrder(String(counter).padStart(3, '0'));
+      const order = currentFormOrder(`T-${counter}`);
       const orders = getOrders();
       orders.unshift(order);
       setOrders(orders);
       window._lastSavedToken = order.token;
       renderPreview(order);
       renderOrders();
-      showToast(`Token #${order.token} saved!`);
+      showToast(`Token ${order.token} saved!`);
       syncBackupToVault('order_save');
     }
 
@@ -497,7 +510,7 @@
       const st = document.getElementById('filterStatus').value;
       const list = getOrders().filter(o => {
         const matchSt = st === 'ALL' || o.status === st;
-        const hay = `${o.token} ${o.custName} ${o.custPhone} ${o.suitType}`.toLowerCase();
+        const hay = `${o.token} ${o.custName} ${o.custPhone} ${o.suitDetails}`.toLowerCase();
         return matchSt && (!q || hay.includes(q));
       });
 
@@ -519,8 +532,8 @@
           <div class="order-card">
             <div class="order-top">
               <div>
-                <strong>Token #${escapeHtml(String(o.token))} — ${escapeHtml(o.custName || 'Customer')}</strong>
-                <div class="meta">${escapeHtml(o.custPhone || '-')} • ${escapeHtml(o.suitType)} • Baqaya: Rs.${bal} • Delivery: ${escapeHtml(o.deliveryDate || '-')}</div>
+                <strong>Token ${escapeHtml(String(o.token))} — ${escapeHtml(o.custName || 'Customer')}</strong>
+                <div class="meta">${escapeHtml(o.custPhone || '-')} • ${escapeHtml(o.suitDetails || '-')} • Baqaya: Rs. ${bal} • Delivery: ${escapeHtml(o.deliveryDate || '-')}</div>
               </div>
               <div class="status-box">
                 <select onchange="updateStatus('${o.id}', this.value)">
@@ -551,13 +564,13 @@
     }
 
     function sharePreview(channel) {
-      const o = currentFormOrder(window._lastSavedToken || 'PREVIEW');
+      const o = currentFormOrder(window._lastSavedToken || 'T-101');
       const text = buildSlipText(o);
       openShare(channel, o.custPhone, text);
     }
 
     function clearForm() {
-      ['custName','custPhone','mLambai','mTeera','mAsteen','mChhati','mGhera','mShalwar','note'].forEach(id => {
+      ['custName','custPhone','suitDetails','mLambai','mTeera','mAsteen','mChhati','mGhera','mShalwar','note'].forEach(id => {
         document.getElementById(id).value = '';
       });
       renderPreview();
@@ -567,7 +580,7 @@
       const data = {
         shopId: getShopId(),
         shop: getShop(),
-        tokenCounter: Number(localStorage.getItem(KEYS.counter) || 0),
+        tokenCounter: Number(localStorage.getItem(KEYS.counter) || 100),
         orders: getOrders(),
         exportedAt: new Date().toISOString()
       };
@@ -617,7 +630,7 @@
         shopId,
         shopName: shop.name || '',
         shopPhone: shop.phone || '',
-        tokenCounter: Number(localStorage.getItem(KEYS.counter) || 0),
+        tokenCounter: Number(localStorage.getItem(KEYS.counter) || 100),
         orders: getOrders(),
         exportedAt: new Date().toISOString()
       };
@@ -646,9 +659,9 @@
 
     function loadShopInputs() {
       const shop = getShop();
-      document.getElementById('shopName').value = shop.name || '';
-      document.getElementById('shopPhone').value = shop.phone || '';
-      document.getElementById('shopAddress').value = shop.address || '';
+      if (shop.name) document.getElementById('shopName').value = shop.name;
+      if (shop.phone) document.getElementById('shopPhone').value = shop.phone;
+      if (shop.address) document.getElementById('shopAddress').value = shop.address;
       document.getElementById('shopId').value = getShopId();
     }
 

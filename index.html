@@ -59,7 +59,7 @@
     .hdr-sub { font-size: 12px; color: rgba(255, 255, 255, 0.88); margin-top: 2px; }
     .hdr-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
-    .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+    .grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 16px; }
     @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
@@ -88,6 +88,22 @@
       border-radius: 999px;
     }
 
+    .form-group {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--brand-deep);
+      margin-bottom: 8px;
+    }
+
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     @media (max-width: 560px) { .row2, .row3 { grid-template-columns: 1fr; } }
@@ -101,7 +117,7 @@
     }
     input, select, textarea {
       width: 100%;
-      padding: 10px 11px;
+      padding: 9.5px 11px;
       border: 1px solid var(--line);
       border-radius: 10px;
       font-size: 13.5px;
@@ -115,8 +131,8 @@
       border-color: var(--brand);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
-    input[readonly] { background: var(--surface-soft); color: var(--muted); font-weight: 600; }
-    textarea { min-height: 70px; resize: vertical; }
+    input[readonly] { background: #eef2f6; color: var(--ink); font-weight: 700; }
+    textarea { min-height: 68px; resize: vertical; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     button {
@@ -168,14 +184,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 9px;
-      margin-top: 11px;
+      margin-top: 10px;
     }
     .bill-box {
       border-radius: 11px;
       padding: 9px 10px;
       text-align: center;
       border: 1px solid var(--line);
-      background: var(--surface-soft);
+      background: var(--surface);
     }
     .bill-box.rem {
       background: var(--accent-soft);
@@ -319,38 +335,53 @@
           <h2>1. Naya Order / Naap Slip</h2>
           <span class="sec-tag">Entry</span>
         </div>
-        <div class="row3">
-          <div>
-            <label>Gahak Ka Naam</label>
-            <input id="custName" placeholder="Ahmad" oninput="renderPreview()" />
-          </div>
-          <div>
-            <label>Mobile Number</label>
-            <input id="custPhone" placeholder="03001234567" oninput="renderPreview()" />
-          </div>
-          <div>
-            <label>Suit Details</label>
-            <input id="suitDetails" placeholder="2" oninput="renderPreview()" />
+
+        <div class="form-group">
+          <div class="group-title">Customer & Suit</div>
+          <div class="row3">
+            <div>
+              <label>Gahak Ka Naam</label>
+              <input id="custName" placeholder="Ahmad" oninput="renderPreview()" />
+            </div>
+            <div>
+              <label>Mobile Number</label>
+              <input id="custPhone" placeholder="03001234567" oninput="renderPreview()" />
+            </div>
+            <div>
+              <label>Suit Details</label>
+              <input id="suitDetails" placeholder="2" oninput="renderPreview()" />
+            </div>
           </div>
         </div>
 
-        <div class="row3" style="margin-top:9px;">
-          <div><label>Lambai</label><input id="mLambai" placeholder="40" oninput="renderPreview()" /></div>
-          <div><label>Teera</label><input id="mTeera" placeholder="18" oninput="renderPreview()" /></div>
-          <div><label>Asteen</label><input id="mAsteen" placeholder="24" oninput="renderPreview()" /></div>
-          <div><label>Chhati</label><input id="mChhati" placeholder="21" oninput="renderPreview()" /></div>
-          <div><label>Ghera</label><input id="mGhera" placeholder="22" oninput="renderPreview()" /></div>
-          <div><label>Shalwar</label><input id="mShalwar" placeholder="39" oninput="renderPreview()" /></div>
+        <div class="form-group">
+          <div class="group-title">Naap (Measurements)</div>
+          <div class="row3">
+            <div><label>Lambai</label><input id="mLambai" placeholder="40" oninput="renderPreview()" /></div>
+            <div><label>Teera</label><input id="mTeera" placeholder="18" oninput="renderPreview()" /></div>
+            <div><label>Asteen</label><input id="mAsteen" placeholder="24" oninput="renderPreview()" /></div>
+            <div><label>Chhati</label><input id="mChhati" placeholder="21" oninput="renderPreview()" /></div>
+            <div><label>Ghera</label><input id="mGhera" placeholder="22" oninput="renderPreview()" /></div>
+            <div><label>Shalwar</label><input id="mShalwar" placeholder="39" oninput="renderPreview()" /></div>
+          </div>
         </div>
 
-        <div class="row3" style="margin-top:9px;">
-          <div><label>Total Bill (PKR)</label><input id="totalAmt" type="number" value="1000" oninput="renderPreview()" /></div>
-          <div><label>Advance (PKR)</label><input id="advanceAmt" type="number" value="0" oninput="renderPreview()" /></div>
-          <div><label>Delivery Date</label><input id="deliveryDate" type="date" oninput="renderPreview()" /></div>
+        <div class="form-group">
+          <div class="group-title">Billing & Delivery</div>
+          <div class="row3">
+            <div><label>Total Bill (PKR)</label><input id="totalAmt" type="number" value="1000" oninput="renderPreview()" /></div>
+            <div><label>Advance (PKR)</label><input id="advanceAmt" type="number" value="0" oninput="renderPreview()" /></div>
+            <div><label>Delivery Date</label><input id="deliveryDate" type="date" oninput="renderPreview()" /></div>
+          </div>
+          <div class="bill-strip">
+            <div class="bill-box"><span>Total</span><strong id="formTotal">Rs. 1000</strong></div>
+            <div class="bill-box"><span>Advance</span><strong id="formAdvance">Rs. 0</strong></div>
+            <div class="bill-box rem"><span>Remaining</span><strong id="formRemaining">Rs. 1000</strong></div>
+          </div>
         </div>
 
-        <div style="margin-top:9px;">
-          <label>Design / Note</label>
+        <div class="form-group">
+          <div class="group-title">Design / Note</div>
           <textarea id="note" placeholder="Ban collar, double pocket, cuff..." oninput="renderPreview()"></textarea>
         </div>
 
@@ -596,9 +627,14 @@
       const total = Number(o.total || 0);
       const advance = Number(o.advance || 0);
       const rem = Math.max(0, total - advance);
+
       document.getElementById('sumTotal').textContent = `Rs. ${total}`;
       document.getElementById('sumAdvance').textContent = `Rs. ${advance}`;
       document.getElementById('sumRemaining').textContent = `Rs. ${rem}`;
+
+      document.getElementById('formTotal').textContent = `Rs. ${total}`;
+      document.getElementById('formAdvance').textContent = `Rs. ${advance}`;
+      document.getElementById('formRemaining').textContent = `Rs. ${rem}`;
     }
 
     function saveOrder() {

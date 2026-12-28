@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Darzi Token & Naap Slip Generator</title>
+  <title>Business Solutions Software — Darzi Token & Naap Slip Generator</title>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #eef3f6;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
-      --line: #e2e8f0;
+      --line: #dbe4ec;
       --brand: #0f766e;
+      --brand-dark: #115e59;
       --brand-ink: #ffffff;
       --wa: #16a34a;
       --sms: #2563eb;
@@ -23,49 +24,56 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     header {
-      background: var(--brand);
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
       color: var(--brand-ink);
       padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
     }
     .wrap { max-width: 980px; margin: 0 auto; padding: 14px; }
     .hdr-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .hdr-title { font-size: 18px; font-weight: 700; margin: 0; }
-    .hdr-sub { font-size: 12px; opacity: 0.9; }
+    .hdr-title { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: 0.2px; }
+    .hdr-brand { font-size: 12px; font-weight: 600; opacity: 0.95; margin-bottom: 2px; }
+    .hdr-sub { font-size: 12px; opacity: 0.88; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
-    h2 { font-size: 15px; margin: 0 0 10px; }
+    h2 { font-size: 15px; margin: 0 0 10px; color: var(--ink); }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     @media (max-width: 520px) { .row2, .row3 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     input, select, textarea {
       width: 100%;
-      padding: 9px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 14px;
       background: #fff;
       color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
     textarea { min-height: 68px; resize: vertical; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     button {
       border: 0;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 9px 12px;
       font-size: 13px;
       font-weight: 600;
@@ -73,16 +81,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
+    button:active { transform: scale(0.98); }
     .btn-primary { background: var(--brand); color: #fff; }
     .btn-ghost { background: #eef2f6; color: var(--ink); }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-sms { background: var(--sms); color: #fff; }
     .btn-copy { background: var(--copy); color: #fff; }
     .icon-btn {
-      padding: 6px 8px;
+      padding: 6px 9px;
       font-size: 12px;
-      border-radius: 7px;
+      border-radius: 8px;
       line-height: 1;
     }
     .status-box {
@@ -103,19 +113,35 @@
     }
     .slip {
       border: 1.5px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 12px;
-      background: #fcfcfd;
+      border-radius: 12px;
+      padding: 13px;
+      background: #f8fafc;
       font-size: 13px;
       white-space: pre-line;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
+    .bill-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .bill-box {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .bill-box span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .bill-box strong { font-size: 14px; color: var(--ink); }
     .orders-list { display: grid; gap: 10px; margin-top: 10px; }
     .order-card {
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 11px;
+      border-radius: 12px;
+      padding: 12px;
       background: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .order-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -154,6 +180,7 @@
   <header>
     <div class="wrap hdr-row">
       <div>
+        <div class="hdr-brand">Business Solutions Software • بزنس سولیوشنز سافٹ ویئر</div>
         <h1 class="hdr-title">Darzi Token & Naap Slip Generator</h1>
         <div class="hdr-sub">Offline Ready + Cloud Vault Backup • PKR</div>
       </div>
@@ -251,6 +278,11 @@
       <section class="card">
         <h2>2. Digital Slip Preview</h2>
         <div id="slipPreview" class="slip"></div>
+        <div class="bill-strip">
+          <div class="bill-box"><span>Total Bill</span><strong id="sumTotal">Rs. 1000</strong></div>
+          <div class="bill-box"><span>Advance</span><strong id="sumAdvance">Rs. 0</strong></div>
+          <div class="bill-box"><span>Remaining</span><strong id="sumRemaining">Rs. 1000</strong></div>
+        </div>
         <div class="btn-row no-print">
           <button type="button" class="btn-wa" onclick="sharePreview('wa')">📲 Share on WhatsApp</button>
           <button type="button" class="btn-sms" onclick="sharePreview('sms')">💬 Simple SMS</button>
@@ -481,6 +513,12 @@
     function renderPreview(orderObj = null) {
       const o = orderObj || currentFormOrder(window._lastSavedToken || 'T-101');
       document.getElementById('slipPreview').textContent = buildSlipText(o);
+      const total = Number(o.total || 0);
+      const advance = Number(o.advance || 0);
+      const rem = Math.max(0, total - advance);
+      document.getElementById('sumTotal').textContent = `Rs. ${total}`;
+      document.getElementById('sumAdvance').textContent = `Rs. ${advance}`;
+      document.getElementById('sumRemaining').textContent = `Rs. ${rem}`;
     }
 
     function saveOrder() {
@@ -533,7 +571,7 @@
             <div class="order-top">
               <div>
                 <strong>Token ${escapeHtml(String(o.token))} — ${escapeHtml(o.custName || 'Customer')}</strong>
-                <div class="meta">${escapeHtml(o.custPhone || '-')} • ${escapeHtml(o.suitDetails || '-')} • Baqaya: Rs. ${bal} • Delivery: ${escapeHtml(o.deliveryDate || '-')}</div>
+                <div class="meta">${escapeHtml(o.custPhone || '-')} • ${escapeHtml(o.suitDetails || '-')} • Total: Rs. ${Number(o.total || 0)} • Advance: Rs. ${Number(o.advance || 0)} • Remaining: Rs. ${bal} • Delivery: ${escapeHtml(o.deliveryDate || '-')}</div>
               </div>
               <div class="status-box">
                 <select onchange="updateStatus('${o.id}', this.value)">

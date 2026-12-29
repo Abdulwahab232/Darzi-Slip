@@ -3,273 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Solutions Software — Darzi Token & Naap Slip Generator</title>
+  <title>Darzi Token & Naap Slip Generator</title>
   <style>
     :root {
-      --bg: #eef2f5;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
+      --bg: #f4f6f8;
+      --card: #ffffff;
       --ink: #0f172a;
-      --muted: #5b6b82;
-      --line: #dbe3ec;
+      --muted: #64748b;
+      --line: #e2e8f0;
       --brand: #0f766e;
-      --brand-deep: #115e59;
-      --brand-soft: #e6f4f1;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --wa: #15803d;
-      --sms: #1d4ed8;
-      --copy: #334155;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --brand-ink: #ffffff;
+      --wa: #16a34a;
+      --sms: #2563eb;
+      --copy: #475569;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-      font-size: 14.5px;
-      background: radial-gradient(circle at top right, #e2eceb 0%, var(--bg) 52%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
     }
     header {
-      background: linear-gradient(125deg, var(--brand) 0%, var(--brand-deep) 100%);
-      color: #ffffff;
+      background: var(--brand);
+      color: var(--brand-ink);
       padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 14px; }
-    .hdr-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .hdr-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-    .hdr-title { font-size: 19px; font-weight: 700; margin: 0; letter-spacing: -0.2px; }
-    .hdr-sub { font-size: 12px; color: rgba(255, 255, 255, 0.88); margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-
-    .grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 16px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-
+    .wrap { max-width: 980px; margin: 0 auto; padding: 14px; }
+    .hdr-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .hdr-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .hdr-sub { font-size: 12px; opacity: 0.9; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-    h2 { font-size: 15.5px; margin: 0; font-weight: 700; color: var(--ink); }
-    .sec-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--brand-deep);
-      background: var(--brand-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .form-group {
-      background: var(--surface-soft);
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
     }
-    .group-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--brand-deep);
-      margin-bottom: 8px;
-    }
-
+    h2 { font-size: 15px; margin: 0 0 10px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    @media (max-width: 560px) { .row2, .row3 { grid-template-columns: 1fr; } }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    @media (max-width: 520px) { .row2, .row3 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     input, select, textarea {
       width: 100%;
-      padding: 9.5px 11px;
+      padding: 9px 10px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-family: inherit;
-      background: var(--surface);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
       color: var(--ink);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
-    input[readonly] { background: #eef2f6; color: var(--ink); font-weight: 700; }
     textarea { min-height: 68px; resize: vertical; }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     button {
       border: 0;
-      border-radius: 10px;
-      padding: 9.5px 13px;
+      border-radius: 8px;
+      padding: 9px 12px;
       font-size: 13px;
       font-weight: 600;
-      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      transition: transform 0.1s ease, filter 0.15s ease;
     }
-    button:hover { filter: brightness(0.97); }
-    button:active { transform: scale(0.98); }
-
-    .btn-primary { background: var(--brand); color: #ffffff; }
-    .btn-ghost { background: #edf2f7; color: var(--ink); }
-    .btn-hdr { background: rgba(255, 255, 255, 0.94); color: var(--brand-deep); }
-    .btn-hdr-soft { background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); }
-    .btn-wa { background: var(--wa); color: #ffffff; }
-    .btn-sms { background: var(--sms); color: #ffffff; }
-    .btn-copy { background: var(--copy); color: #ffffff; }
-    .icon-btn { padding: 6.5px 10px; font-size: 12px; border-radius: 8px; line-height: 1.1; }
-
-    .panel-box {
-      display: none;
-      margin-bottom: 16px;
-      border: 1.5px solid var(--brand);
-      background: linear-gradient(180deg, #ffffff 0%, #f5fbf9 100%);
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-ghost { background: #eef2f6; color: var(--ink); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-sms { background: var(--sms); color: #fff; }
+    .btn-copy { background: var(--copy); color: #fff; }
+    .icon-btn {
+      padding: 6px 8px;
+      font-size: 12px;
+      border-radius: 7px;
+      line-height: 1;
     }
-    .panel-box.open { display: block; }
-
-    .slip {
-      border: 1.5px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--surface-soft);
-      font-size: 13px;
-      white-space: pre-line;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: #0f172a;
-    }
-
-    .bill-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-top: 10px;
-    }
-    .bill-box {
-      border-radius: 11px;
-      padding: 9px 10px;
-      text-align: center;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .bill-box.rem {
-      background: var(--accent-soft);
-      border-color: #fcd34d;
-    }
-    .bill-box span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
-    .bill-box strong { font-size: 14.5px; color: var(--ink); }
-    .bill-box.rem strong { color: var(--accent); }
-
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-    .orders-list { display: grid; gap: 10px; margin-top: 12px; }
-    .order-card {
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--brand);
-      border-radius: 12px;
-      padding: 12px 13px;
-      background: var(--surface);
-    }
-    .order-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    .b-Pending { background: #fef3c7; color: #92400e; }
-    .b-Ready { background: #dcfce7; color: #166534; }
-    .b-Delivered { background: #e0e7ff; color: #3730a3; }
-
     .status-box {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--surface-soft);
+      background: #f8fafc;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 4px 7px;
+      border-radius: 9px;
+      padding: 4px 6px;
       flex-wrap: wrap;
     }
-    .status-box select { width: auto; padding: 5px 9px; font-size: 12px; font-weight: 700; }
-
-    .sync-pill {
+    .status-box select {
+      width: auto;
+      padding: 5px 8px;
       font-size: 12px;
-      color: var(--brand-deep);
-      background: var(--brand-soft);
-      padding: 7px 10px;
-      border-radius: 9px;
-      margin-top: 10px;
-      font-weight: 600;
+      font-weight: 700;
     }
-
+    .slip {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fcfcfd;
+      font-size: 13px;
+      white-space: pre-line;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .orders-list { display: grid; gap: 10px; margin-top: 10px; }
+    .order-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px;
+      background: #fff;
+    }
+    .order-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .panel-box {
+      display: none;
+      margin-bottom: 14px;
+      border: 2px solid var(--brand);
+    }
+    .panel-box.open { display: block; }
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
+      color: #fff;
+      padding: 9px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
       z-index: 99;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
     .toast.show { opacity: 1; }
-
+    .sync-pill { font-size: 12px; color: var(--muted); margin-top: 8px; }
     @media print {
       header, .no-print { display: none !important; }
-      body { background: #ffffff; }
+      body { background: #fff; }
       .card, .slip { border: 0; box-shadow: none; padding: 0; }
     }
   </style>
@@ -278,15 +154,14 @@
   <header>
     <div class="wrap hdr-row">
       <div>
-        <div class="hdr-brand">Business Solutions Software • بزنس سولیوشنز سافٹ ویئر</div>
         <h1 class="hdr-title">Darzi Token & Naap Slip Generator</h1>
         <div class="hdr-sub">Offline Ready + Cloud Vault Backup • PKR</div>
       </div>
-      <div class="hdr-actions no-print">
-        <button id="shopSettingsBtn" type="button" class="btn-hdr icon-btn" onclick="toggleShopBackupPanel()">⚙️ Shop Settings & Data Backup</button>
-        <button type="button" class="btn-hdr-soft icon-btn" onclick="syncBackupToVault('manual_header')">☁️ Cloud Backup Now</button>
-        <button type="button" class="btn-hdr-soft icon-btn" onclick="exportJson()">⬇️ Export JSON</button>
-        <button type="button" class="btn-hdr-soft icon-btn" onclick="document.getElementById('importFile').click()">⬆️ Import JSON</button>
+      <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="shopSettingsBtn" type="button" class="btn-ghost icon-btn" onclick="toggleShopBackupPanel()">⚙️ Shop Settings & Data Backup</button>
+        <button type="button" class="btn-ghost icon-btn" onclick="syncBackupToVault('manual_header')">☁️ Cloud Backup Now</button>
+        <button type="button" class="btn-ghost icon-btn" onclick="exportJson()">⬇️ Export JSON</button>
+        <button type="button" class="btn-ghost icon-btn" onclick="document.getElementById('importFile').click()">⬆️ Import JSON</button>
         <input id="importFile" type="file" accept=".json" style="display:none" onchange="importJson(event)" />
       </div>
     </div>
@@ -294,11 +169,11 @@
 
   <main class="wrap">
     <section id="shopBackupPanel" class="card panel-box no-print">
-      <div class="sec-head">
-        <h2>⚙️ Shop Settings & Data Backup</h2>
-        <button type="button" class="btn-ghost icon-btn" onclick="toggleShopBackupPanel(false)">Close</button>
+      <div class="toolbar">
+        <h2 style="margin:0;">Shop Settings & Data Backup</h2>
+        <button type="button" class="btn-ghost icon-btn" onclick="toggleShopBackupPanel(false)">✕ Close</button>
       </div>
-      <div class="row2">
+      <div class="row2" style="margin-top:10px;">
         <div>
           <label>Shop Name</label>
           <input id="shopName" value="Al-Madina Tailors & Fabrics" placeholder="Al-Madina Tailors & Fabrics" oninput="saveShopSettings()" />
@@ -308,7 +183,7 @@
           <input id="shopPhone" value="0300-1234567" placeholder="0300-1234567" oninput="saveShopSettings()" />
         </div>
       </div>
-      <div class="row2" style="margin-top:9px;">
+      <div class="row2" style="margin-top:8px;">
         <div>
           <label>Shop Address</label>
           <input id="shopAddress" value="Main Bazar, Sadiqabad" placeholder="Main Bazar, Sadiqabad" oninput="saveShopSettings()" />
@@ -331,57 +206,39 @@
 
     <div class="grid no-print">
       <section class="card">
-        <div class="sec-head">
-          <h2>1. Naya Order / Naap Slip</h2>
-          <span class="sec-tag">Entry</span>
-        </div>
-
-        <div class="form-group">
-          <div class="group-title">Customer & Suit</div>
-          <div class="row3">
-            <div>
-              <label>Gahak Ka Naam</label>
-              <input id="custName" placeholder="Ahmad" oninput="renderPreview()" />
-            </div>
-            <div>
-              <label>Mobile Number</label>
-              <input id="custPhone" placeholder="03001234567" oninput="renderPreview()" />
-            </div>
-            <div>
-              <label>Suit Details</label>
-              <input id="suitDetails" placeholder="2" oninput="renderPreview()" />
-            </div>
+        <h2>1. Naya Order / Naap Slip</h2>
+        <div class="row3">
+          <div>
+            <label>Gahak Ka Naam</label>
+            <input id="custName" placeholder="Ahmad" oninput="renderPreview()" />
+          </div>
+          <div>
+            <label>Mobile Number</label>
+            <input id="custPhone" placeholder="03001234567" oninput="renderPreview()" />
+          </div>
+          <div>
+            <label>Suit Details</label>
+            <input id="suitDetails" placeholder="2" oninput="renderPreview()" />
           </div>
         </div>
 
-        <div class="form-group">
-          <div class="group-title">Naap (Measurements)</div>
-          <div class="row3">
-            <div><label>Lambai</label><input id="mLambai" placeholder="40" oninput="renderPreview()" /></div>
-            <div><label>Teera</label><input id="mTeera" placeholder="18" oninput="renderPreview()" /></div>
-            <div><label>Asteen</label><input id="mAsteen" placeholder="24" oninput="renderPreview()" /></div>
-            <div><label>Chhati</label><input id="mChhati" placeholder="21" oninput="renderPreview()" /></div>
-            <div><label>Ghera</label><input id="mGhera" placeholder="22" oninput="renderPreview()" /></div>
-            <div><label>Shalwar</label><input id="mShalwar" placeholder="39" oninput="renderPreview()" /></div>
-          </div>
+        <div class="row3" style="margin-top:8px;">
+          <div><label>Lambai</label><input id="mLambai" placeholder="40" oninput="renderPreview()" /></div>
+          <div><label>Teera</label><input id="mTeera" placeholder="18" oninput="renderPreview()" /></div>
+          <div><label>Asteen</label><input id="mAsteen" placeholder="24" oninput="renderPreview()" /></div>
+          <div><label>Chhati</label><input id="mChhati" placeholder="21" oninput="renderPreview()" /></div>
+          <div><label>Ghera</label><input id="mGhera" placeholder="22" oninput="renderPreview()" /></div>
+          <div><label>Shalwar</label><input id="mShalwar" placeholder="39" oninput="renderPreview()" /></div>
         </div>
 
-        <div class="form-group">
-          <div class="group-title">Billing & Delivery</div>
-          <div class="row3">
-            <div><label>Total Bill (PKR)</label><input id="totalAmt" type="number" value="1000" oninput="renderPreview()" /></div>
-            <div><label>Advance (PKR)</label><input id="advanceAmt" type="number" value="0" oninput="renderPreview()" /></div>
-            <div><label>Delivery Date</label><input id="deliveryDate" type="date" oninput="renderPreview()" /></div>
-          </div>
-          <div class="bill-strip">
-            <div class="bill-box"><span>Total</span><strong id="formTotal">Rs. 1000</strong></div>
-            <div class="bill-box"><span>Advance</span><strong id="formAdvance">Rs. 0</strong></div>
-            <div class="bill-box rem"><span>Remaining</span><strong id="formRemaining">Rs. 1000</strong></div>
-          </div>
+        <div class="row3" style="margin-top:8px;">
+          <div><label>Total Bill (PKR)</label><input id="totalAmt" type="number" value="1000" oninput="renderPreview()" /></div>
+          <div><label>Advance (PKR)</label><input id="advanceAmt" type="number" value="0" oninput="renderPreview()" /></div>
+          <div><label>Delivery Date</label><input id="deliveryDate" type="date" oninput="renderPreview()" /></div>
         </div>
 
-        <div class="form-group">
-          <div class="group-title">Design / Note</div>
+        <div style="margin-top:8px;">
+          <label>Design / Note</label>
           <textarea id="note" placeholder="Ban collar, double pocket, cuff..." oninput="renderPreview()"></textarea>
         </div>
 
@@ -392,31 +249,23 @@
       </section>
 
       <section class="card">
-        <div class="sec-head">
-          <h2>2. Digital Slip Preview</h2>
-          <span class="sec-tag">Live</span>
-        </div>
+        <h2>2. Digital Slip Preview</h2>
         <div id="slipPreview" class="slip"></div>
-        <div class="bill-strip">
-          <div class="bill-box"><span>Total Bill</span><strong id="sumTotal">Rs. 1000</strong></div>
-          <div class="bill-box"><span>Advance</span><strong id="sumAdvance">Rs. 0</strong></div>
-          <div class="bill-box rem"><span>Remaining</span><strong id="sumRemaining">Rs. 1000</strong></div>
-        </div>
         <div class="btn-row no-print">
-          <button type="button" class="btn-wa" onclick="sharePreview('wa')">📲 WhatsApp</button>
-          <button type="button" class="btn-sms" onclick="sharePreview('sms')">💬 SMS</button>
+          <button type="button" class="btn-wa" onclick="sharePreview('wa')">📲 Share on WhatsApp</button>
+          <button type="button" class="btn-sms" onclick="sharePreview('sms')">💬 Simple SMS</button>
           <button type="button" class="btn-copy" onclick="sharePreview('copy')">📋 Copy Slip</button>
           <button type="button" class="btn-ghost" onclick="window.print()">🖨️ Print / PDF</button>
         </div>
       </section>
     </div>
 
-    <section class="card no-print" style="margin-top:16px;">
-      <div class="sec-head toolbar">
-        <h2>Orders List</h2>
+    <section class="card no-print" style="margin-top:14px;">
+      <div class="toolbar">
+        <h2 style="margin:0;">Orders List</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input id="searchBox" placeholder="Token, naam ya phone search..." oninput="renderOrders()" style="width:230px;" />
-          <select id="filterStatus" onchange="renderOrders()" style="width:145px;">
+          <input id="searchBox" placeholder="Token, naam ya phone search..." oninput="renderOrders()" style="width:220px;" />
+          <select id="filterStatus" onchange="renderOrders()" style="width:140px;">
             <option value="ALL">All Status</option>
             <option value="Pending">Pending</option>
             <option value="Ready">Ready</option>
@@ -454,7 +303,9 @@
       if (!panel) return;
       const nextOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
       panel.classList.toggle('open', nextOpen);
-      if (nextOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (nextOpen) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function copyShopId() {
@@ -474,8 +325,11 @@
     }
 
     function getShop() {
-      try { return JSON.parse(localStorage.getItem(KEYS.shop) || '{}'); }
-      catch { return {}; }
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.shop) || '{}');
+      } catch {
+        return {};
+      }
     }
 
     function saveShopSettings() {
@@ -490,8 +344,11 @@
     }
 
     function getOrders() {
-      try { return JSON.parse(localStorage.getItem(KEYS.orders) || '[]'); }
-      catch { return []; }
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.orders) || '[]');
+      } catch {
+        return [];
+      }
     }
 
     function setOrders(list) {
@@ -624,17 +481,6 @@
     function renderPreview(orderObj = null) {
       const o = orderObj || currentFormOrder(window._lastSavedToken || 'T-101');
       document.getElementById('slipPreview').textContent = buildSlipText(o);
-      const total = Number(o.total || 0);
-      const advance = Number(o.advance || 0);
-      const rem = Math.max(0, total - advance);
-
-      document.getElementById('sumTotal').textContent = `Rs. ${total}`;
-      document.getElementById('sumAdvance').textContent = `Rs. ${advance}`;
-      document.getElementById('sumRemaining').textContent = `Rs. ${rem}`;
-
-      document.getElementById('formTotal').textContent = `Rs. ${total}`;
-      document.getElementById('formAdvance').textContent = `Rs. ${advance}`;
-      document.getElementById('formRemaining').textContent = `Rs. ${rem}`;
     }
 
     function saveOrder() {
@@ -675,11 +521,8 @@
       }
 
       container.innerHTML = list.map(o => {
-        const total = Number(o.total || 0);
-        const advance = Number(o.advance || 0);
-        const bal = Math.max(0, total - advance);
-        const status = o.status || 'Pending';
-        const readyIcons = status === 'Ready' ? `
+        const bal = Math.max(0, Number(o.total || 0) - Number(o.advance || 0));
+        const readyIcons = o.status === 'Ready' ? `
           <button type="button" class="btn-wa icon-btn" title="Ready WhatsApp" onclick='openShare("wa", ${JSON.stringify(o.custPhone)}, ${JSON.stringify(buildReadyText(o))})'>📲</button>
           <button type="button" class="btn-sms icon-btn" title="Ready SMS" onclick='openShare("sms", ${JSON.stringify(o.custPhone)}, ${JSON.stringify(buildReadyText(o))})'>💬</button>
           <button type="button" class="btn-copy icon-btn" title="Copy Ready Message" onclick='copyText(${JSON.stringify(buildReadyText(o))}, "Ready message copied!")'>📋</button>
@@ -690,14 +533,13 @@
             <div class="order-top">
               <div>
                 <strong>Token ${escapeHtml(String(o.token))} — ${escapeHtml(o.custName || 'Customer')}</strong>
-                <span class="badge b-${escapeHtml(status)}">${escapeHtml(status)}</span>
-                <div class="meta">${escapeHtml(o.custPhone || '-')} • ${escapeHtml(o.suitDetails || '-')} • Total: Rs. ${total} • Advance: Rs. ${advance} • Remaining: Rs. ${bal} • Delivery: ${escapeHtml(o.deliveryDate || '-')}</div>
+                <div class="meta">${escapeHtml(o.custPhone || '-')} • ${escapeHtml(o.suitDetails || '-')} • Baqaya: Rs. ${bal} • Delivery: ${escapeHtml(o.deliveryDate || '-')}</div>
               </div>
               <div class="status-box">
                 <select onchange="updateStatus('${o.id}', this.value)">
-                  <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Pending</option>
-                  <option value="Ready" ${status === 'Ready' ? 'selected' : ''}>Ready</option>
-                  <option value="Delivered" ${status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                  <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="Ready" ${o.status === 'Ready' ? 'selected' : ''}>Ready</option>
+                  <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
                 </select>
                 ${readyIcons}
               </div>
@@ -717,7 +559,7 @@
       const o = getOrders().find(x => x.id === id);
       if (o) {
         renderPreview(o);
-        window.scrollTo({ top: document.getElementById('slipPreview').offsetTop - 90, behavior: 'smooth' });
+        window.scrollTo({ top: document.getElementById('slipPreview').offsetTop - 70, behavior: 'smooth' });
       }
     }
 
